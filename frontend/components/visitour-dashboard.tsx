@@ -25,16 +25,28 @@ type SearchItem = {
   processing_time?: string;
 };
 
+type IconName =
+  | "search"
+  | "home"
+  | "chat"
+  | "tour"
+  | "visa"
+  | "settings"
+  | "unread"
+  | "booked-tours"
+  | "booked-visas"
+  | "in-motion";
+
 const navItems: Array<{ id: View; label: string; icon: string }> = [
-  { id: "search", label: "Search", icon: "⌕" },
-  { id: "home", label: "Home", icon: "⌂" },
-  { id: "chats", label: "Chats", icon: "◌" },
+  { id: "search", label: "Search", icon: "search" },
+  { id: "home", label: "Home", icon: "home" },
+  { id: "chats", label: "Chats", icon: "chat" },
 ];
 
 const moreItems: Array<{ id: View; label: string; icon: string }> = [
-  { id: "tours", label: "Tours", icon: "◇" },
-  { id: "visas", label: "Visas", icon: "▱" },
-  { id: "settings", label: "Settings", icon: "⚙" },
+  { id: "tours", label: "Tours", icon: "tour" },
+  { id: "visas", label: "Visas", icon: "visa" },
+  { id: "settings", label: "Settings", icon: "settings" },
 ];
 
 const homeCards: Array<{
@@ -43,7 +55,7 @@ const homeCards: Array<{
   value: string;
   detail: string;
   tone: string;
-  icon: string;
+  icon: IconName;
 }> = [
   {
     id: "unread",
@@ -51,7 +63,7 @@ const homeCards: Array<{
     value: "4",
     detail: "Across your conversations",
     tone: "peach",
-    icon: "◉",
+    icon: "unread",
   },
   {
     id: "booked-tours",
@@ -59,7 +71,7 @@ const homeCards: Array<{
     value: "1",
     detail: "Ready when you are",
     tone: "yellow",
-    icon: "▣",
+    icon: "booked-tours",
   },
   {
     id: "booked-visas",
@@ -67,7 +79,7 @@ const homeCards: Array<{
     value: "0",
     detail: "No bookings yet",
     tone: "pink",
-    icon: "⌁",
+    icon: "booked-visas",
   },
   {
     id: "in-motion",
@@ -75,7 +87,44 @@ const homeCards: Array<{
     value: "1",
     detail: "Currently being prepared",
     tone: "blue",
-    icon: "↗",
+    icon: "in-motion",
+  },
+];
+
+const homePanels: Array<{
+  id: View;
+  label: string;
+  detail: string;
+  tone: string;
+  icon: IconName;
+}> = [
+  {
+    id: "chats",
+    label: "Conversations",
+    detail: "Open your chat conversations",
+    tone: "peach",
+    icon: "chat",
+  },
+  {
+    id: "booked-tours",
+    label: "Visa reservations",
+    detail: "Review your booked tours",
+    tone: "yellow",
+    icon: "booked-tours",
+  },
+  {
+    id: "booked-visas",
+    label: "Visa reservations",
+    detail: "Review your visa reservations",
+    tone: "pink",
+    icon: "booked-visas",
+  },
+  {
+    id: "in-motion",
+    label: "Drafts",
+    detail: "Continue work in progress",
+    tone: "blue",
+    icon: "in-motion",
   },
 ];
 
@@ -122,8 +171,82 @@ const fallbackItems: SearchItem[] = [
   },
 ];
 
-function Icon({ children }: { children: React.ReactNode }) {
-  return <span className="dashboard-icon">{children}</span>;
+function Icon({ name }: { name: IconName }) {
+  const paths: Record<IconName, React.ReactNode> = {
+    search: (
+      <>
+        <circle cx="10.5" cy="10.5" r="5.5" />
+        <path d="m15 15 4.2 4.2" />
+      </>
+    ),
+    home: (
+      <>
+        <path d="m3 11 9-7 9 7" />
+        <path d="M5.5 9.5V20h13V9.5M9 20v-6h6v6" />
+      </>
+    ),
+    chat: (
+      <>
+        <path d="M4 5.5h16v11H9l-5 3v-14Z" />
+        <path d="M8 10h8M8 13h5" />
+      </>
+    ),
+    tour: (
+      <>
+        <path d="m12 3 8 5-8 5-8-5 8-5Z" />
+        <path d="m4 12 8 5 8-5M4 16l8 5 8-5" />
+      </>
+    ),
+    visa: (
+      <>
+        <rect x="5" y="3" width="14" height="18" rx="2" />
+        <circle cx="12" cy="9" r="2.5" />
+        <path d="M8.5 16c.8-1.7 2-2.5 3.5-2.5s2.7.8 3.5 2.5" />
+      </>
+    ),
+    settings: (
+      <>
+        <circle cx="12" cy="12" r="3" />
+        <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1" />
+      </>
+    ),
+    unread: (
+      <>
+        <rect x="3" y="5" width="18" height="14" rx="2" />
+        <path d="m4 7 8 6 8-6" />
+      </>
+    ),
+    "booked-tours": (
+      <>
+        <path d="M6 3h12v18l-6-4-6 4V3Z" />
+        <path d="M9 7h6" />
+      </>
+    ),
+    "booked-visas": (
+      <>
+        <rect x="5" y="3" width="14" height="18" rx="2" />
+        <circle cx="12" cy="9" r="2.5" />
+        <path d="M8.5 16c.8-1.7 2-2.5 3.5-2.5s2.7.8 3.5 2.5" />
+      </>
+    ),
+    "in-motion": (
+      <>
+        <path d="M4 17h11v-7H4v7ZM15 12h3l3 3v2h-6v-5Z" />
+        <circle cx="7" cy="18" r="2" />
+        <circle cx="18" cy="18" r="2" />
+      </>
+    ),
+  };
+
+  return (
+    <svg
+      aria-hidden="true"
+      className="dashboard-icon"
+      viewBox="0 0 24 24"
+    >
+      {paths[name]}
+    </svg>
+  );
 }
 
 function SearchGrid({
@@ -148,13 +271,6 @@ function SearchGrid({
 
   return (
     <div className="search-view">
-      <div className="search-heading">
-        <p>EXPLORE VISITOUR</p>
-        <h1>Find your next journey</h1>
-        <span>
-          Browse tours and visa applications from travel agencies worldwide.
-        </span>
-      </div>
       <div className="search-toolbar">
         <label>
           <span>⌕</span>
@@ -230,79 +346,43 @@ function HomeView({
       <div className="home-heading">
         <p>MONDAY, AUGUST 10</p>
         <h1>Welcome back{accountName ? `, ${accountName}` : ""}</h1>
-        <span>Here is what needs your attention today.</span>
       </div>
       <div className="metric-grid">
         {homeCards.map((card) => (
-          <button
-            className={`metric-card ${card.tone}`}
-            key={card.id}
-            onClick={() => setView(card.id)}
-            type="button"
-          >
-            <span className="metric-icon">{card.icon}</span>
-            <span className="metric-label">{card.label}</span>
-            <strong>{card.value}</strong>
-            <small>{card.detail}</small>
-          </button>
-        ))}
-      </div>
-      <div className="home-panels">
-        <section className="activity-panel">
-          <header>
-            <div>
-              <span>Activity</span>
-              <strong>Today</strong>
-            </div>
-            <button type="button">View all</button>
-          </header>
-          <div className="activity-list">
-            <button onClick={() => setView("unread")} type="button">
-              <span>✦</span>
-              <div>
-                <strong>New travel request</strong>
-                <small>A traveler sent you a message</small>
-              </div>
-              <time>Now</time>
-            </button>
-            <button onClick={() => setView("booked-tours")} type="button">
-              <span>◇</span>
-              <div>
-                <strong>Tour booking confirmed</strong>
-                <small>Your booking is ready to review</small>
-              </div>
-              <time>Today</time>
-            </button>
-            <button onClick={() => setView("booked-visas")} type="button">
-              <span>▱</span>
-              <div>
-                <strong>Visa application update</strong>
-                <small>Documents are ready for a final check</small>
-              </div>
-              <time>Today</time>
+          <div className="metric-column" key={card.id}>
+            <button
+              className={`metric-card ${card.tone}`}
+              onClick={() => setView(card.id)}
+              type="button"
+            >
+              <span className="metric-icon">
+                <Icon name={card.icon} />
+              </span>
+              <span className="metric-label">{card.label}</span>
+              <strong>{card.value}</strong>
+              <small>{card.detail}</small>
             </button>
           </div>
-        </section>
-        <section className="quick-panel">
-          <header>
-            <span>Quick actions</span>
-            <button type="button">•••</button>
-          </header>
-          <button onClick={() => setView("search")} type="button">
-            <span>⌕</span>
-            <div>
-              <strong>Search the marketplace</strong>
-              <small>Find tours and visa applications</small>
-            </div>
+        ))}
+      </div>
+      <div className="home-panel-grid">
+        {homePanels.map((panel) => (
+          <button
+            className={`home-panel ${panel.tone}`}
+            key={panel.id}
+            onClick={() => setView(panel.id)}
+            type="button"
+          >
+            <span className="home-panel-icon">
+              <Icon name={panel.icon} />
+            </span>
+            <span className="home-panel-copy">
+              <strong>{panel.label}</strong>
+              <small>{panel.detail}</small>
+            </span>
+            <b>›</b>
           </button>
-          <button onClick={() => setView("chats")} type="button">
-            <span>◌</span>
-            <div>
-              <strong>Open conversations</strong>
-              <small>Keep up with travelers and agencies</small>
-            </div>
-          </button>
-        </section>
+        ))}
       </div>
     </div>
   );
@@ -529,7 +609,6 @@ export default function VisitourDashboard() {
       return (
         <>
           {error && <div className="api-error">{error}</div>}
-          {loading && <div className="loading-state">Loading experiences…</div>}
           <SearchGrid
             category={category}
             items={currentItems}
@@ -566,7 +645,7 @@ export default function VisitourDashboard() {
               onClick={() => setView(item.id)}
               type="button"
             >
-              <Icon>{item.icon}</Icon>
+              <Icon name={item.icon as IconName} />
               {item.label}
             </button>
           ))}
@@ -580,7 +659,7 @@ export default function VisitourDashboard() {
               onClick={() => setView(item.id)}
               type="button"
             >
-              <Icon>{item.icon}</Icon>
+              <Icon name={item.icon as IconName} />
               {item.label}
             </button>
           ))}
@@ -608,7 +687,7 @@ export default function VisitourDashboard() {
           min-height: 100svh;
           background: #f7f8f7;
           color: var(--dashboard-ink);
-          font-family: "DM Sans", sans-serif;
+          font-family: "Inter", sans-serif;
         }
 
         .visitour-dashboard > aside {
@@ -628,8 +707,9 @@ export default function VisitourDashboard() {
           gap: 8px;
           margin: 0 12px 40px;
           color: var(--dashboard-ink);
-          font-family: "Young Serif", serif;
+          font-family: Georgia, "Times New Roman", serif;
           font-size: 21px;
+          font-weight: 600;
           text-decoration: none;
         }
 
@@ -666,12 +746,14 @@ export default function VisitourDashboard() {
         }
 
         .dashboard-icon {
-          display: grid;
           width: 20px;
           height: 20px;
-          place-items: center;
+          fill: none;
+          stroke: currentColor;
+          stroke-linecap: round;
+          stroke-linejoin: round;
+          stroke-width: 1.7;
           color: #768394;
-          font-size: 17px;
         }
 
         .nav-label {
@@ -728,13 +810,11 @@ export default function VisitourDashboard() {
         }
 
         .home-heading,
-        .search-heading,
         .view-heading {
           margin-bottom: 28px;
         }
 
         .home-heading p,
-        .search-heading p,
         .view-heading p,
         .detail-view > p {
           margin: 0 0 9px;
@@ -745,18 +825,16 @@ export default function VisitourDashboard() {
         }
 
         .home-heading h1,
-        .search-heading h1,
         .view-heading h1,
         .detail-view h1 {
           margin: 0;
-          font-family: "Manrope", sans-serif;
+          font-family: Georgia, "Times New Roman", serif;
           font-size: clamp(32px, 4vw, 49px);
           letter-spacing: -2.2px;
           line-height: 1.05;
         }
 
         .home-heading > span,
-        .search-heading > span,
         .view-heading > span,
         .detail-view > span {
           display: block;
@@ -772,10 +850,15 @@ export default function VisitourDashboard() {
           margin-bottom: 24px;
         }
 
+        .metric-column {
+          display: grid;
+          gap: 10px;
+        }
+
         .metric-card {
           position: relative;
-          min-height: 148px;
-          padding: 20px;
+          min-height: 112px;
+          padding: 17px 18px;
           border: 0;
           border-radius: 17px;
           color: var(--dashboard-ink);
@@ -790,40 +873,51 @@ export default function VisitourDashboard() {
         }
 
         .metric-card.peach {
-          background: #f7c8a9;
+          background: #f4a887;
         }
 
         .metric-card.yellow {
-          background: #f5dfa0;
+          background: #e8cb78;
         }
 
         .metric-card.pink {
-          background: #f1d4de;
+          background: #e8baca;
         }
 
         .metric-card.blue {
-          background: #bdd8ea;
+          background: #98c7de;
         }
 
         .metric-icon {
           position: absolute;
-          top: 18px;
-          right: 18px;
-          font-size: 16px;
+          top: 15px;
+          left: 16px;
+          display: grid;
+          width: 20px;
+          height: 20px;
+          place-items: center;
+        }
+
+        .metric-icon .dashboard-icon {
+          width: 18px;
+          height: 18px;
+          color: #2f3948;
         }
 
         .metric-label {
           display: block;
           margin-bottom: 21px;
+          padding-left: 18px;
           font-size: 9px;
           font-weight: 700;
           letter-spacing: 1.2px;
+          text-align: center;
           text-transform: uppercase;
         }
 
         .metric-card strong {
           display: block;
-          font-family: "Manrope", sans-serif;
+          font-family: Georgia, "Times New Roman", serif;
           font-size: 27px;
           line-height: 1;
         }
@@ -832,6 +926,90 @@ export default function VisitourDashboard() {
           display: block;
           margin-top: 8px;
           font-size: 10px;
+        }
+
+        .home-panel-grid {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 14px;
+        }
+
+        .home-panel {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          min-height: 132px;
+          padding: 22px;
+          border: 0;
+          border-radius: 17px;
+          color: var(--dashboard-ink);
+          text-align: left;
+          cursor: pointer;
+          transition: transform 160ms ease, box-shadow 160ms ease;
+        }
+
+        .home-panel:hover {
+          transform: translateY(-3px);
+          box-shadow: 0 12px 30px rgb(27 38 52 / 10%);
+        }
+
+        .home-panel.peach {
+          background: #fde3d7;
+        }
+
+        .home-panel.yellow {
+          background: #fbf1c9;
+        }
+
+        .home-panel.pink {
+          background: #fae6ed;
+        }
+
+        .home-panel.blue {
+          background: #dcecf5;
+        }
+
+        .home-panel-icon {
+          display: grid;
+          width: 38px;
+          height: 38px;
+          flex: 0 0 auto;
+          place-items: center;
+          border-radius: 11px;
+          background: rgb(255 255 255 / 58%);
+        }
+
+        .home-panel-icon .dashboard-icon {
+          width: 20px;
+          height: 20px;
+          color: #3b4653;
+        }
+
+        .home-panel-copy {
+          flex: 1;
+        }
+
+        .home-panel strong,
+        .home-panel small {
+          display: block;
+        }
+
+        .home-panel strong {
+          font-family: Georgia, "Times New Roman", serif;
+          font-size: 13px;
+        }
+
+        .home-panel small {
+          margin-top: 5px;
+          color: #6f7986;
+          font-size: 9px;
+          line-height: 1.35;
+        }
+
+        .home-panel b {
+          color: #71808c;
+          font-size: 20px;
+          font-weight: 400;
         }
 
         .home-panels {
@@ -947,9 +1125,9 @@ export default function VisitourDashboard() {
         .search-toolbar {
           display: flex;
           align-items: center;
-          justify-content: space-between;
+          justify-content: center;
           gap: 18px;
-          margin-bottom: 24px;
+          margin: 48px 0 30px;
         }
 
         .search-toolbar > label {
@@ -960,7 +1138,7 @@ export default function VisitourDashboard() {
           border: 1px solid #dde2e5;
           border-radius: 12px;
           background: #fff;
-          box-shadow: 0 5px 18px rgb(30 45 60 / 5%);
+          box-shadow: 0 14px 35px rgb(30 45 60 / 14%);
         }
 
         .search-toolbar > label span {
@@ -1061,7 +1239,7 @@ export default function VisitourDashboard() {
 
         .explore-card h2 {
           margin: 0;
-          font-family: "Manrope", sans-serif;
+          font-family: Georgia, "Times New Roman", serif;
           font-size: 22px;
           letter-spacing: -0.7px;
         }
@@ -1085,19 +1263,13 @@ export default function VisitourDashboard() {
           font-size: 11px;
         }
 
-        .api-error,
-        .loading-state {
+        .api-error {
           margin-bottom: 15px;
           padding: 11px 14px;
           border-radius: 10px;
           background: #fff0ed;
           color: #9c3f35;
           font-size: 11px;
-        }
-
-        .loading-state {
-          background: #eef5f3;
-          color: #4f716a;
         }
 
         .empty-state {
@@ -1311,7 +1483,7 @@ export default function VisitourDashboard() {
 
         .collection-list h2 {
           margin: 5px 0;
-          font-family: "Manrope", sans-serif;
+          font-family: Georgia, "Times New Roman", serif;
           font-size: 18px;
         }
 
@@ -1476,7 +1648,7 @@ export default function VisitourDashboard() {
           }
 
           .metric-grid,
-          .home-panels,
+          .home-panel-grid,
           .explore-grid,
           .split-view {
             grid-template-columns: 1fr;
@@ -1485,6 +1657,7 @@ export default function VisitourDashboard() {
           .search-toolbar {
             align-items: stretch;
             flex-direction: column;
+            margin-top: 24px;
           }
 
           .filter-tabs {
