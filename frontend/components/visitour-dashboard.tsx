@@ -687,7 +687,7 @@ export default function VisitourDashboard() {
           min-height: 100svh;
           background: #f7f8f7;
           color: var(--dashboard-ink);
-          font-family: "Inter", sans-serif;
+          font-family: "DM Sans", sans-serif;
         }
 
         .visitour-dashboard > aside {
@@ -707,7 +707,7 @@ export default function VisitourDashboard() {
           gap: 8px;
           margin: 0 12px 40px;
           color: var(--dashboard-ink);
-          font-family: Georgia, "Times New Roman", serif;
+          font-family: "Inter", sans-serif;
           font-size: 21px;
           font-weight: 600;
           text-decoration: none;
@@ -828,10 +828,15 @@ export default function VisitourDashboard() {
         .view-heading h1,
         .detail-view h1 {
           margin: 0;
-          font-family: Georgia, "Times New Roman", serif;
+          font-family: "Manrope", sans-serif;
           font-size: clamp(32px, 4vw, 49px);
+          font-weight: 400;
           letter-spacing: -2.2px;
           line-height: 1.05;
+        }
+
+        .home-heading h1 {
+          font-size: 40px;
         }
 
         .home-heading > span,
@@ -917,7 +922,7 @@ export default function VisitourDashboard() {
 
         .metric-card strong {
           display: block;
-          font-family: Georgia, "Times New Roman", serif;
+          font-family: "Manrope", sans-serif;
           font-size: 27px;
           line-height: 1;
         }
@@ -995,7 +1000,7 @@ export default function VisitourDashboard() {
         }
 
         .home-panel strong {
-          font-family: Georgia, "Times New Roman", serif;
+          font-family: "Manrope", sans-serif;
           font-size: 13px;
         }
 
@@ -1239,7 +1244,7 @@ export default function VisitourDashboard() {
 
         .explore-card h2 {
           margin: 0;
-          font-family: Georgia, "Times New Roman", serif;
+          font-family: "Manrope", sans-serif;
           font-size: 22px;
           letter-spacing: -0.7px;
         }
@@ -1483,7 +1488,7 @@ export default function VisitourDashboard() {
 
         .collection-list h2 {
           margin: 5px 0;
-          font-family: Georgia, "Times New Roman", serif;
+          font-family: "Manrope", sans-serif;
           font-size: 18px;
         }
 
