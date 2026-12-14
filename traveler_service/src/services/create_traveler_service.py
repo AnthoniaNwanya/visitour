@@ -1,4 +1,4 @@
-from fastapi import HTTPException
+from argon2.exceptions import VerifyMismatchError as Argon2VerifyMismatchError
 from schemas.dtos.traveler_signup_response import TravelerSignupResponse
 from schemas.dtos.traveler_login_response import TravelerLoginResponse
 from models.enums.traveler_status import TravelerStatus
@@ -50,7 +50,7 @@ def login_traveler(request):
     traveler = traveler_repository.get_traveler_by_email(request.email)
 
     if not traveler:
-        raise TravelerNotFoundError("Traveler not found")
+        raise TravelerNotFoundError("Email does not exist")
     
     password_hasher = PasswordHasher()
     try:
@@ -59,11 +59,8 @@ def login_traveler(request):
             request.password
         )
 
-    except VerifyMismatchError:
-        raise HTTPException(
-            status_code=401,
-            detail="Invalid email or password"
-        )
+    except Argon2VerifyMismatchError:
+        raise VerifyMismatchError("Password does not match")
 
     access_token = create_access_token(
         user_id=traveler["id"],

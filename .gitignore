@@ -4,6 +4,11 @@
 !.env.example
 __pycache__/
 *.pyc
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+*Zone.Identifier
 **/src/repository/database/config.json
 agency_service/media/
 traveler_service/media/

@@ -1,4 +1,4 @@
-from fastapi import HTTPException
+from argon2.exceptions import VerifyMismatchError as Argon2VerifyMismatchError
 from schemas.dtos.agency_signup_response import AgencySignupResponse
 from schemas.dtos.agency_login_response import AgencyLoginResponse
 from models.enums.agency_status import AgencyStatus
@@ -75,7 +75,7 @@ def login_agency(request):
     agency = agency_repository.get_agency_email(request.email)
 
     if not agency:
-        raise AgencyNotFoundError("Agency not found")
+        raise AgencyNotFoundError("Email does not exist")
     
     if agency["status"] not in (AgencyStatus.ACTIVE.value, AgencyStatus.INACTIVE.value):
         raise ForbiddenError(
@@ -89,11 +89,8 @@ def login_agency(request):
             request.password
         )
 
-    except VerifyMismatchError:
-        raise HTTPException(
-            status_code=401,
-            detail="Invalid email or password"
-        )
+    except Argon2VerifyMismatchError:
+        raise VerifyMismatchError("Password does not match")
 
     access_token = create_access_token(
         user_id=agency["id"],
