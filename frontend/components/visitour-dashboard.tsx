@@ -635,7 +635,9 @@ export default function VisitourDashboard() {
           aria-label="Visitour home"
         >
           <img alt="" src="/brand/visitour-mark.png" />
-          <span>visitour</span>
+          <span>
+            visi<span className="brand-accent">tour</span>
+          </span>
         </a>
         <nav aria-label="Primary navigation">
           {navItems.map((item) => (
@@ -704,18 +706,26 @@ export default function VisitourDashboard() {
         .dashboard-brand {
           display: flex;
           align-items: center;
-          gap: 8px;
+          gap: 2px;
           margin: 0 12px 40px;
           color: var(--dashboard-ink);
           font-family: "Inter", sans-serif;
-          font-size: 21px;
+          font-size: 23px;
           font-weight: 600;
+          line-height: 1;
           text-decoration: none;
         }
 
         .dashboard-brand img {
-          width: 34px;
-          height: 34px;
+          width: 23px;
+          height: 23px;
+          object-fit: contain;
+          vertical-align: middle;
+        }
+
+        .brand-accent {
+          color: var(--teal);
+          font-weight: 700;
         }
 
         .visitour-dashboard nav {

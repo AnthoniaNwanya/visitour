@@ -6,7 +6,6 @@ const slides = [
   {
     image:
       "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=1800&q=85",
-    eyebrow: "YOUR NEXT CHAPTER",
     title: "Find your own\nslice of paradise.",
     location: "The Maldives",
     description: "Turquoise water, warm sand, and nowhere else to be.",
@@ -14,7 +13,6 @@ const slides = [
   {
     image:
       "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1800&q=85",
-    eyebrow: "TAKE THE SCENIC ROUTE",
     title: "Let the journey\nchange your view.",
     location: "The Italian Alps",
     description: "Quiet mornings and mountain air worth waking up for.",
@@ -201,13 +199,12 @@ export default function LoginPage() {
         <div className="login-content">
           <a className="brand" href="/" aria-label="Visitour home">
             <VisitourMark />
-            <span>visitour</span>
+            <span>
+              visi<span className="brand-accent">tour</span>
+            </span>
           </a>
 
           <div className="welcome">
-            <p className="welcome-kicker">
-              {mode === "login" ? "GOOD TO SEE YOU AGAIN" : "YOUR NEXT TRIP STARTS HERE"}
-            </p>
             <h1 id="login-title">
               {mode === "login" ? "Welcome back" : "Create your account"}
             </h1>
@@ -503,11 +500,10 @@ export default function LoginPage() {
 
         <div className="story-note">
           <span className="story-note-dot" />
-          A little inspiration for your next trip
+          For Travelers: Your next strip starts here
         </div>
 
         <div className="story-caption" aria-live="polite">
-          <p className="story-eyebrow">{slides[activeSlide].eyebrow}</p>
           <h2>
             {slides[activeSlide].title.split("\n").map((line) => (
               <span key={line}>{line}</span>

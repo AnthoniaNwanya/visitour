@@ -202,16 +202,20 @@ export default function AgencyAuthPage() {
         <div className="login-content">
           <a className="brand" href="/" aria-label="Visitour home">
             <VisitourMark />
-            <span>visitour</span>
+            <span>
+              visi<span className="brand-accent">tour</span>
+            </span>
           </a>
 
           <div className="welcome">
-            <p className="welcome-kicker">
-              {mode === "login" ? "THE VISITOUR AGENCY PORTAL" : "LET’S GET YOUR AGENCY SET UP"}
-            </p>
-            <h1 id="login-title">
-              {mode === "login" ? "Welcome back" : "Create your agency account"}
-            </h1>
+            {mode === "login" ? (
+              <h1 id="login-title">Welcome back</h1>
+            ) : (
+              <h1 id="login-title">
+                Create your <span className="agency-accent">agency</span>{" "}
+                account
+              </h1>
+            )}
             <p className="welcome-copy">
               {mode === "login"
                 ? "Sign in to manage tours, bookings, visa applications, and your agency profile."
@@ -249,7 +253,8 @@ export default function AgencyAuthPage() {
                   rows={3}
                 />
                 <label className="field-label agency-cac-label" htmlFor="cac_number">
-                  CAC / business registration number <span>(optional)</span>
+                  Business / Company Registration Number{" "}
+                  <span>(optional)</span>
                 </label>
                 <input
                   autoComplete="off"
